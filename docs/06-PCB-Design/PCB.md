@@ -78,6 +78,41 @@ The Gerber and drill files were checked with the JLCDFM online DFM tool before o
 
 Custom footprints are stored in the `FootprintLib_EGR304_EC` footprint library, which is included in the KiCad project zip.
 
+## Final PCB
+
+### Raw PCB (Before Population)
+
+The bare board as received from PCBWay, before any components were soldered.
+
+| Front | Back |
+| --- | --- |
+| ![Raw PCB front](pcb_raw_front.jpg) | ![Raw PCB back](pcb_raw_back.jpg) |
+
+### Finished PCB (After Soldering and Testing)
+
+The board after all components were soldered: the FAN8100N H-bridge, LM7805 regulator, fuse holder, barrel jack, power and debug LEDs, debug push button, capacitors, resistors, Curiosity Nano headers, and team connectors.
+
+| Front | Back |
+| --- | --- |
+| ![Finished PCB front](pcb_final_front.jpg) | ![Finished PCB back](pcb_final_back.jpg) |
+
+### System Testing
+
+The finished board connected to the team's system during testing. The team connectors are wired to a protoboard harness that links this board to the IR distance-sensing and IMU boards, and the two output LEDs show the forward and reverse drive from the H-bridge.
+
+![Board connected to the team system during testing](pcb_system_test.jpg)
+
+## ECAD Design Images
+
+| Front | Back |
+| --- | --- |
+| ![KiCad PCB front](pcb_ecad_front.png) | ![KiCad PCB back](pcb_ecad_back.png) |
+
+## Design Files
+
+* [KiCad project (.zip)](yippiept2.zip)
+* [Gerber files (.zip)](gerbers.zip)
+
 ## Resources
 
 - PCB layout (top and bottom) as a PDF: [*here*](PCB_Layout (1).pdf)
