@@ -1183,7 +1183,7 @@
 
 <h2 id="overview">Overview</h2>
 <p>The Version 1.0 board worked: it regulated power, read team data through the connectors, and used the FAN8100N H-bridge to show forward and reverse drive with two LEDs. Building and testing it showed several places where the design could be stronger. The improvements below are what I would change in a Version 2.0, using the schematic below for reference.</p>
-<p><img alt="Version 1.0 schematic" src="Schematic4.png" /></p>
+<p><img alt="Version 1.0 schematic" src="../Schematic4.png" /></p>
 <h2 id="improvements">Improvements</h2>
 <h3 id="1-make-the-motor-supply-match-the-drivers-rating">1. Make the motor supply match the driver's rating</h3>
 <p>In the V1.0 schematic, the FAN8100N's motor supply pins (PVCCA and PVCCB) are labeled +12V. The FAN8100N's operating range is only 1.8–9 V, with a 10.5 V absolute maximum. The board was run from a 9 V wall supply, so it worked, but the schematic labels don't match the real design, and someone plugging in a 12 V adapter could damage the driver. In V2.0, the supply nets would be labeled with their real voltage, and the board would have a dedicated motor rail sized for whichever driver and actuator are chosen. I would also add reverse-polarity protection (a series diode or P-channel MOSFET) at the barrel jack, since J1 currently has none.</p>
