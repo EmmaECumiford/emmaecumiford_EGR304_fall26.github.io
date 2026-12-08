@@ -334,6 +334,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../07-New-Hardware/newhardware/" class="md-tabs__link">
+          
+  
+    
+  
+  07 New Hardware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../08-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -803,6 +843,98 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../07-New-Hardware/newhardware/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    07 New Hardware
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -929,10 +1061,10 @@
 <p>These limits ruled out most of the actuators we looked at. Typical linear actuators, including the two VEVOR models we compared, run on 12 V, and Option 1 draws up to 5 A. Both are above the FAN8100N's ratings. The <strong>mini push-pull solenoid</strong> was the only option that fit. It runs on 5–12 V, draws only 0.58 A at 9 V (the manufacturer's recommended "best balance" setting), and connects with two wires. Its tradeoffs are a short 5 mm stroke, a low 40 g pull force, and on-times kept to about 1 second.</p>
 <h3 id="final-design-update">Final Design Update</h3>
 <p>The final board replaces the solenoid with an <strong>LED system</strong>: two LEDs wired in opposite directions across the FAN8100N's outputs. When the H-bridge drives forward, one LED lights. When it drives in reverse, the other lights. This shows the bidirectional function the work bench needs (raising and lowering) without the solenoid's short on-time and heat limits. The rest of the drive circuit is the same one the solenoid would use, so a real actuator can be connected later without redesigning the board.</p>
-<p>The load supply was also lowered from 9 V to <strong>6 V</strong>. That is within the FAN8100N's 1.8–9 V range and is plenty for the LEDs. Each LED has a series current-limiting resistor, sized as:</p>
+<p>The board is powered by a <strong>9 V, 2.2 A wall supply</strong>, which is within the FAN8100N's 1.8–9 V motor supply range. The output LEDs are powered from this 9 V supply through the H-bridge. Each LED has a series current-limiting resistor, sized as:</p>
 <p>R = (V_supply − V_drop,H-bridge − V_f,LED) / I_LED</p>
-<p>Using [V_f] V for the LED and a target of [I_LED] mA gives [R] Ω.</p>
-<p>The LEDs draw only tens of milliamps, far below the FAN8100N's 1.5 A per-channel limit, so the driver runs cool with a large safety margin.</p>
+<p>Using [V_f] V for the LED and a target of 20 mA gives [R] Ω.</p>
+<p>The LEDs draw only about 20 mA each, far below the FAN8100N's 1.5 A per-channel limit, so the driver runs cool with a large safety margin.</p>
 <h3 id="actuation">Actuation</h3>
 <table>
 <thead>
@@ -954,13 +1086,8 @@
 <td>* Requires 12 V, above the FAN8100N's 9 V limit<br>* Current draw not listed, so H-bridge sizing is uncertain<br>* Lower load capacity than Option 1 (220 lbs / 1000 N)<br>* No built-in position feedback<br>* Long (24.6 in retracted body)</td>
 </tr>
 <tr>
-<td><img alt="" src="../act3.png" /><br>Option 3.<br>Mini DC Push-Pull Solenoid, 5 mm (0.2 in) stroke (DS-0420S)<br>$15.96/each<br><a href="https://a.co/d/00NUZCQU">link to product</a></td>
-<td>* Runs on 5–12 V DC, within the FAN8100N's supply range<br>* Low current draw (0.40 A at 6 V, 0.58 A at 9 V, 0.77 A at 12 V)<br>* Small and light (12 x 11 x 38.2 mm, 13.5 g)<br>* Simple 2-wire connection (90 mm cable)</td>
-<td>* Very short stroke (5 mm)<br>* Low pull force (40 g max)<br>* Short-term use only: max ~1 s continuous on-time to avoid overheating<br>* Runs hotter at higher voltages</td>
-</tr>
-<tr>
-<td><img alt="" src="led.png" /><br>Option 4.<br>[LED part number, color] x2<br>$[price]/each<br><a href="[LED link]">link to product</a></td>
-<td>* Very low current draw (tens of mA)<br>* Shows forward and reverse drive clearly (one LED per direction)<br>* No on-time or overheating limits<br>* Cheap,</td>
+<td><img alt="" src="../act3.png" /><br>Option 3.<br>Mini DC Push-Pull Solenoid, 5 mm (0.2 in) stroke (DS-0420S)<br>$15.96/each<br>[link</td>
+<td></td>
 <td></td>
 </tr>
 </tbody>

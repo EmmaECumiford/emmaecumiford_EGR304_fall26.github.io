@@ -334,6 +334,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../07-New-Hardware/newhardware/" class="md-tabs__link">
+          
+  
+    
+  
+  07 New Hardware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../08-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -616,9 +656,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bill-of-materials-example-as-image" class="md-nav__link">
+  <a href="#final-design-changes" class="md-nav__link">
     <span class="md-ellipsis">
-      Bill of Materials Example (as Image)
+      Final Design Changes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bill-of-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bill of Materials
     </span>
   </a>
   
@@ -797,6 +846,98 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../07-New-Hardware/newhardware/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    07 New Hardware
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -869,9 +1010,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#bill-of-materials-example-as-image" class="md-nav__link">
+  <a href="#final-design-changes" class="md-nav__link">
     <span class="md-ellipsis">
-      Bill of Materials Example (as Image)
+      Final Design Changes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bill-of-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bill of Materials
     </span>
   </a>
   
@@ -912,14 +1062,21 @@
   <h1>Bill of Materials</h1>
 
 <h2 id="overview">Overview</h2>
-<p>This Bill of Materials documents Project SBWB’s (Self-Balancing Work Bench) actuation and motor control board. It lists every part needed for one prototype unit, along with its manufacturer, supplier and datasheet. The board takes 12 VDC from a wall adapter through a barrel jack, regulates it down to 5 V for the logic, and uses an on-board H-bridge motor driver IC to drive the linear actuator under control of the microcontroller. Status LEDs and a pushbutton are included for indication and manual input. This serves as documentation of the parts that make up the subsystem, so it can be referred to and replicated.</p>
-<p>Some important notes: Unit Quantity is how many of each component are in one module. Unit Prototype Cost is the cost of one of that component, and Total Prototype Cost is what it costs to buy enough of that part for one complete prototype. Parts listed as $0.00 come from the PRLTA 109 lab stock. # Ordered counts extra parts bought for breadboarding and replacements, not the number the board needs. The Date Ordered, # Received and Surplus columns track orders as they come in.</p>
-<h2 id="bill-of-materials-example-as-image">Bill of Materials Example (as Image)</h2>
-<p><img _2000_="&quot;2000&quot;" alt="" src="../EmmaC_EGR304_BOM.png" style="style" width:="width:" />
-<strong>Figure 2:</strong> Emma Bill of Materials</p>
+<p>This Bill of Materials documents Project SBWB's (Self-Balancing Work Bench) actuation and motor control board. It lists every part needed for one prototype unit, along with its manufacturer, supplier, and datasheet. The board takes 9 VDC from a wall adapter through a barrel jack, regulates it down to 5 V for the logic, and uses an on-board FAN8100N H-bridge motor driver IC to drive its output under control of the microcontroller. In the final design, the output is two LEDs wired in opposite directions, which show the board's forward and reverse drive in place of the originally planned actuator. A power LED, a debug LED, and a debug pushbutton are included for indication and manual input. This page documents the parts that make up the subsystem, so it can be referred to and replicated.</p>
+<p>Some important notes: Unit Quantity is how many of each component are in one module. Unit Prototype Cost is the cost of one of that component, and Total Prototype Cost is what it costs to buy enough of that part for one complete prototype. Parts listed as $0.00 come from the PRLTA 109 lab stock. # Ordered counts extra parts bought for breadboarding and replacements, not the number the board needs. The Date Ordered, # Received, and Surplus columns track orders as they come in.</p>
+<h2 id="final-design-changes">Final Design Changes</h2>
+<p>Compared with the original BOM, the final board:
+* Adds two output LEDs and their current-limiting resistors, which replace the actuator as the board's output
+* Uses a 9 V, 2.2 A wall supply (179-SWI18-9-N-P5-ND)</p>
+<p>Parts that were purchased but not used in the final build, such as the DS-0420S solenoid actuator, are still listed in the BOM so the order history stays accurate. Their Unit Quantity is set to 0, they are counted as surplus, and they are not included in the prototype cost.</p>
+<h2 id="bill-of-materials">Bill of Materials</h2>
+<p><img alt="Bill of Materials for the motor control board" src="../EmmaC_EGR304_BOM.png" width="100%" /></p>
+<p><strong>Figure 1:</strong> Emma's Bill of Materials</p>
 <h2 id="resources">Resources</h2>
-<p>The BOM as a PDF download is available <a href="../EMMAC_EGR304_BOM_PDF.pdf">here</a>, and a Microsoft Excel Sheet <a href="../EMMAC_EGR304_BOM.xlsx">here</a>.
-`</p>
+<ul>
+<li><a href="../EMMAC_EGR304_BOM_PDF.pdf">BOM (PDF)</a></li>
+<li><a href="../EMMAC_EGR304_BOM.xlsx">BOM (Excel)</a></li>
+</ul>
 
 
 
