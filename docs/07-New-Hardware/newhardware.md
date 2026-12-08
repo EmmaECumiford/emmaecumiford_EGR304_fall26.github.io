@@ -38,7 +38,7 @@ Channel B of the FAN8100N is unused in V1.0. Since a work bench has more than on
 
 * Use the spare pins on J6 for the feedback signals from improvement 4, instead of leaving them as general extras.
 * Size the fuse for the final actuator's current instead of the V1.0 load.
-* General time managment and better system for coding the microcontrollers. 
+* General time managment and better system for coding the microcontrolle.
 
 ## Summary
 

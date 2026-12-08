@@ -12,9 +12,10 @@ Some important notes: Unit Quantity is how many of each component are in one mod
 
 ## Final Design Changes
 Compared with the original BOM, the final board:
-* Removes the DS-0420S solenoid actuator
-* Adds two output LEDs and their current-limiting resistors
-* Uses a 9 V, 2.2 A wall supply (179-SWI18-9-N-P5-ND) instead of a 12 V supply
+* Adds two output LEDs and their current-limiting resistors, which replace the actuator as the board's output
+* Uses a 9 V, 2.2 A wall supply (179-SWI18-9-N-P5-ND)
+
+Parts that were purchased but not used in the final build, such as the DS-0420S solenoid actuator, are still listed in the BOM so the order history stays accurate. Their Unit Quantity is set to 0, they are counted as surplus, and they are not included in the prototype cost.
 
 ## Bill of Materials
 
