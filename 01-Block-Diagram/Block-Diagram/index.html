@@ -29,7 +29,7 @@
 
     
       
-        <title>Individal Block Diagram - EGR 304 Data Sheet Template</title>
+        <title>Individual Block Diagram - EGR 304 Data Sheet Template</title>
       
     
     
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Individal Block Diagram
+              Individual Block Diagram
             
           </span>
         </div>
@@ -484,7 +484,7 @@
           
   
   <span class="md-ellipsis">
-    Individal Block Diagram
+    Individual Block Diagram
   </span>
   
 
@@ -495,7 +495,7 @@
         
   
   <span class="md-ellipsis">
-    Individal Block Diagram
+    Individual Block Diagram
   </span>
   
 
@@ -527,6 +527,33 @@
   <a href="#block-diagram" class="md-nav__link">
     <span class="md-ellipsis">
       Block Diagram
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#block-descriptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Block Descriptions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-each-block-meets-the-team-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      How Each Block Meets the Team Product Requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Source Files
     </span>
   </a>
   
@@ -868,6 +895,33 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#block-descriptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Block Descriptions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-each-block-meets-the-team-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      How Each Block Meets the Team Product Requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Source Files
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -891,23 +945,36 @@
   
 
 
-  <h1>Individal Block Diagram</h1>
+  <h1>Individual Block Diagram</h1>
 
 <h2 id="overview">Overview</h2>
-<p>This block diagram shows how my individual subsystem, the actuator control board, fits into the team project. It shows how power, control signals, and team connections flow between the microcontroller, the motor driver, and the actuator.</p>
-<ul>
-<li><strong>Microcontroller:</strong> A PIC18F57Q43 Curiosity Nano controls the subsystem. It generates a PWM signal on pin RA2 to drive the motor, and uses digital I/O pins (RA1, RB2, RD0, RD1) to communicate with the rest of the team.</li>
-<li><strong>Actuator:</strong> A VEVOR OK648 12 V linear actuator provides the system's mechanical motion.</li>
-<li><strong>Motor driver:</strong> A FAN8011N H-bridge receives the 3.3 V PWM signal from the microcontroller on IN1. It switches 12 V DC to the actuator, letting the low-power microcontroller control the high-power motor.</li>
-<li><strong>Power levels:</strong></li>
-<li><strong>6 V DC:</strong> powers the actuator through the H-bridge</li>
-<li><strong>3.3 V:</strong> used for all logic-level signals between the microcontroller, the H-bridge, and the team connectors</li>
-<li><strong>Power source:</strong> An external 12 V DC supply powers the board. It feeds the actuator directly through the H-bridge and is regulated down for the logic circuitry.</li>
-<li><strong>Sensor:</strong> This subsystem has no sensor of its own. It acts on commands and data that come from teammates' boards through the team connectors.</li>
-<li><strong>Team connections:</strong> Two 8-pin connectors link this board to the rest of the team's system. On each one, pins 1–2 carry 3.3 V digital signals to the microcontroller (RA1/RB2 on the first, RD0/RD1 on the second), and pin 8 provides a shared ground.</li>
-</ul>
+<p>This block diagram shows how my individual subsystem, the actuation control board, fits into the team's Self-Balancing Work Bench. It shows how power, control signals, and team connections flow between the microcontroller, the H-bridge motor driver, and the output stage.</p>
+<p>In the final design, the linear actuator was replaced with an <strong>LED system</strong> made of two LEDs. Each LED lights for one drive direction, so the board can show its bidirectional (extend/retract) function without the mechanical actuator. The H-bridge drive circuit is the same one that would run the actuator.</p>
 <h2 id="block-diagram">Block Diagram</h2>
-<p><img alt="Individual block diagram for the actuator control subsystem" src="../Screenshot%202026-11-04%20205254.png" /></p>
+<p><img alt="Individual block diagram for the actuation control subsystem" src="../block2.png" /></p>
+<h2 id="block-descriptions">Block Descriptions</h2>
+<ul>
+<li><strong>Microcontroller:</strong> A PIC18F57Q43 Curiosity Nano controls the subsystem. It generates a PWM signal on pin RA2 to drive the H-bridge, and uses six digital I/O pins (RA1, RB2, RB3, RD0, RD1, RD2) to communicate with the rest of the team.</li>
+<li><strong>Motor driver:</strong> A FAN8100N H-bridge receives the 3.3 V PWM signal from the microcontroller on IN1. It switches 6 V DC to the output stage, so the low-power microcontroller can control a higher-power load and reverse its polarity.</li>
+<li><strong>LED system (output):</strong> Two LEDs are wired in opposite directions across the H-bridge outputs. One LED lights when the bridge drives forward and the other lights in reverse. This stands in for the actuator and shows both directions of motion.</li>
+<li><strong>Power levels:</strong></li>
+<li><strong>6 V DC:</strong> load supply switched by the H-bridge to the LED system</li>
+<li><strong>3.3 V:</strong> all logic-level signals between the microcontroller, the H-bridge, and the team connectors</li>
+<li><strong>Sensor:</strong> This subsystem has no sensor of its own. It acts on commands and data sent from teammates' boards (IR distance sensing and IMU) through the team connectors.</li>
+<li><strong>Team connections:</strong> Two 8-pin team connectors link this board to the rest of the system. On each connector, pins 1–3 carry 3.3 V digital signals to the microcontroller (RA1/RB2/RB3 on the first, RD0/RD1/RD2 on the second), and pin 8 is a shared ground.</li>
+</ul>
+<h2 id="how-each-block-meets-the-team-product-requirements">How Each Block Meets the Team Product Requirements</h2>
+<ul>
+<li><strong>PIC18F57Q43 Curiosity Nano:</strong> Every team member uses the same microcontroller, so code and pin conventions stay consistent across boards. Its hardware PWM module gives adjustable drive strength, which the leveling function needs to make smooth corrections instead of all-or-nothing motion.</li>
+<li><strong>FAN8100N H-bridge:</strong> The work bench has to raise and lower each side, so the actuator must move in both directions. The H-bridge reverses the load polarity. It also isolates the 3.3 V logic from the higher-voltage load, which protects the microcontroller.</li>
+<li><strong>LED system:</strong> It shows that the board can command both directions of motion, which is the core actuation requirement. The LEDs make that easy to see and test safely without a high-current actuator attached.</li>
+<li><strong>Team connectors:</strong> Using the team's shared 8-pin standard means any board can plug into any other. The digital lines carry the tilt and distance data the actuation board needs to decide when and which way to move.</li>
+<li><strong>Shared ground and 3.3 V logic:</strong> A common ground and common logic level keep the signals between boards reliable. This meets the requirement that the subsystems work together as one system.</li>
+</ul>
+<h2 id="source-files">Source Files</h2>
+<ul>
+<li><a href="block_diagram_source.zip">Block diagram source files (.zip)</a></li>
+</ul>
 
 
 
@@ -963,13 +1030,13 @@
         
         
           
-          <a href="../../02-Component-Selection/Component-Selection/" class="md-footer__link md-footer__link--next" aria-label="Next: Component Selection Example">
+          <a href="../../02-Component-Selection/Component-Selection/" class="md-footer__link md-footer__link--next" aria-label="Next: Component Selection">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Component Selection Example
+                Component Selection
               </div>
             </div>
             <div class="md-footer__button md-icon">
