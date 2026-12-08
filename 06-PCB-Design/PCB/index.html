@@ -799,6 +799,66 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#final-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final PCB
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Final PCB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#raw-pcb-before-population" class="md-nav__link">
+    <span class="md-ellipsis">
+      Raw PCB (Before Population)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finished-pcb-after-soldering-and-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Finished PCB (After Soldering and Testing)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#system-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      System Testing
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ecad-design-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      ECAD Design Images
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Design Files
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#resources" class="md-nav__link">
     <span class="md-ellipsis">
       Resources
@@ -950,6 +1010,66 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#final-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final PCB
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Final PCB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#raw-pcb-before-population" class="md-nav__link">
+    <span class="md-ellipsis">
+      Raw PCB (Before Population)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finished-pcb-after-soldering-and-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Finished PCB (After Soldering and Testing)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#system-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      System Testing
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ecad-design-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      ECAD Design Images
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Design Files
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#resources" class="md-nav__link">
     <span class="md-ellipsis">
       Resources
@@ -1081,6 +1201,62 @@
 <li><strong>Silkscreen to pad:</strong> Some footprint outline lines touch pads. The fabricator clips these automatically.</li>
 </ul>
 <p>Custom footprints are stored in the <code>FootprintLib_EGR304_EC</code> footprint library, which is included in the KiCad project zip.</p>
+<h2 id="final-pcb">Final PCB</h2>
+<h3 id="raw-pcb-before-population">Raw PCB (Before Population)</h3>
+<p>The bare board as received from PCBWay, before any components were soldered.</p>
+<table>
+<thead>
+<tr>
+<th>Front</th>
+<th>Back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Raw PCB front" src="../pcb_raw_front.jpg" /></td>
+<td><img alt="Raw PCB back" src="../pcb_raw_back.jpg" /></td>
+</tr>
+</tbody>
+</table>
+<h3 id="finished-pcb-after-soldering-and-testing">Finished PCB (After Soldering and Testing)</h3>
+<p>The board after all components were soldered: the FAN8100N H-bridge, LM7805 regulator, fuse holder, barrel jack, power and debug LEDs, debug push button, capacitors, resistors, Curiosity Nano headers, and team connectors.</p>
+<table>
+<thead>
+<tr>
+<th>Front</th>
+<th>Back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Finished PCB front" src="../pcb_final_front.jpg" /></td>
+<td><img alt="Finished PCB back" src="pcb_final_back.jpg" /></td>
+</tr>
+</tbody>
+</table>
+<h3 id="system-testing">System Testing</h3>
+<p>The finished board connected to the team's system during testing. The team connectors are wired to a protoboard harness that links this board to the IR distance-sensing and IMU boards, and the two output LEDs show the forward and reverse drive from the H-bridge.</p>
+<p><img alt="Board connected to the team system during testing" src="../pcb_system_test.jpg" /></p>
+<h2 id="ecad-design-images">ECAD Design Images</h2>
+<table>
+<thead>
+<tr>
+<th>Front</th>
+<th>Back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="KiCad PCB front" src="pcb_ecad_front.png" /></td>
+<td><img alt="KiCad PCB back" src="pcb_ecad_back.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="design-files">Design Files</h2>
+<ul>
+<li><a href="../yippiept2.zip">KiCad project (.zip)</a></li>
+<li><a href="gerbers.zip">Gerber files (.zip)</a></li>
+</ul>
 <h2 id="resources">Resources</h2>
 <ul>
 <li>PCB layout (top and bottom) as a PDF: <a href="../PCB_Layout%20%281%29.pdf"><em>here</em></a></li>
