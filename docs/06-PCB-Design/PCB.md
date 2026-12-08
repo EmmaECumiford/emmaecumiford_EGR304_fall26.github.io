@@ -102,11 +102,6 @@ The finished board connected to the team's system during testing. The team conne
 
 ![Board connected to the team system during testing](pcb_system_test.jpg)
 
-## ECAD Design Images
-
-| Front | Back |
-| --- | --- |
-| ![KiCad PCB front](pcb_ecad_front.png) | ![KiCad PCB back](pcb_ecad_back.png) |
 
 ## Design Files
 
